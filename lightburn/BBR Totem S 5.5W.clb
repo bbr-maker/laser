@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<LightBurnLibrary DisplayName="BBR Totem S 5.5W v5">
+<LightBurnLibrary DisplayName="BBR Totem S 5.5W v6">
     <Material name="Acrylique opaque">
         <Entry Thickness="3.0000" Desc="Gravure - 70 % @ 2000">
             <CutSetting type="Scan">
@@ -200,7 +200,55 @@
         </Entry>
     </Material>
     <Material name="HDF MDF">
-        <Entry Thickness="3.0000" Desc="Gravure noir - 35 % @ 3000 (ancienne focale - a retester a 2 mm)">
+        <Entry Thickness="3.0000" Desc="Gravure NOIR net logo/texte - 55 % @ 2000 (TESTE capot 2 mm)">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="55"/>
+                <speed Value="33.3333"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="3.0000" Desc="Gravure noir rapide - 70 % @ 3000 (TESTE capot 2 mm)">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="70"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="3.0000" Desc="Gravure brun fonce - 40 % @ 3000 (TESTE capot 2 mm)">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="40"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="3.0000" Desc="Gravure brun clair / reperes - 15 % @ 3000 (TESTE capot 2 mm)">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="15"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="3.0000" Desc="PHOTO tramage Jarvis : a reporter dans le calque Image - 35 % @ 3000">
             <CutSetting type="Scan">
                 <index Value="0"/>
                 <name Value="C00"/>
@@ -212,39 +260,26 @@
                 <interval Value="0.1"/>
             </CutSetting>
         </Entry>
-        <Entry Thickness="3.0000" Desc="Gravure brun - 22 % @ 3000 (ancienne focale - a retester a 2 mm)">
-            <CutSetting type="Scan">
-                <index Value="0"/>
-                <name Value="C00"/>
-                <minPower Value="0"/>
-                <maxPower Value="22"/>
-                <speed Value="50.0000"/>
-                <numPasses Value="1"/>
-                <priority Value="0"/>
-                <interval Value="0.1"/>
-            </CutSetting>
-        </Entry>
-        <Entry Thickness="3.0000" Desc="Traits fins - 25 % @ 3000">
+        <Entry Thickness="3.0000" Desc="Texte fin / traits - 28 % @ 1800 (TESTE capot 2 mm)">
             <CutSetting type="Cut">
                 <index Value="0"/>
                 <name Value="C00"/>
-                <minPower Value="25"/>
-                <maxPower Value="25"/>
-                <speed Value="50.0000"/>
+                <minPower Value="28"/>
+                <maxPower Value="28"/>
+                <speed Value="30.0000"/>
                 <numPasses Value="1"/>
                 <priority Value="0"/>
             </CutSetting>
         </Entry>
-        <Entry Thickness="3.0000" Desc="Traits forts et textes - 45 % @ 1800 (constante)">
+        <Entry Thickness="3.0000" Desc="Traits forts - 45 % @ 1500 (estime capot 2 mm)">
             <CutSetting type="Cut">
                 <index Value="0"/>
                 <name Value="C00"/>
                 <minPower Value="45"/>
                 <maxPower Value="45"/>
-                <speed Value="30.0000"/>
+                <speed Value="25.0000"/>
                 <numPasses Value="1"/>
                 <priority Value="0"/>
-                <constantPower Value="1"/>
             </CutSetting>
         </Entry>
         <Entry Thickness="3.0000" Desc="Decoupe TESTE - 100 % @ 150 x5 - capot 1,5 mm">
