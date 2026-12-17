@@ -27,15 +27,15 @@ Interface tactile + PC pour graveur laser Grbl piloté par **CNCjs sur Raspberry
 Prérequis : Raspberry Pi OS, **CNCjs installé et lancé au moins une fois** (port 8000, il crée `~/.cncrc`), graveur branché en USB (`/dev/ttyUSB0`).
 
 ```bash
-git clone https://github.com/VOTRE-PSEUDO/bbr-maker.git
-cd bbr-maker
+git clone https://github.com/bbr-maker/laser.git
+cd laser
 bash install.sh
 ```
 L'interface est ensuite sur `http://IP-DU-PI:3000` (écran) et `http://IP-DU-PI:3000/pc.html` (PC).
 
 **Mise à jour :**
 ```bash
-cd ~/bbr-maker && git pull && bash install.sh
+cd ~/laser && git pull && bash install.sh
 ```
 Votre `~/laser-ui/config.json` n'est jamais écrasé ; l'ancienne version est sauvegardée.
 
