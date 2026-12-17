@@ -1,0 +1,15 @@
+{
+  "name": "laser-ui",
+  "version": "1.0.0",
+  "description": "Interface tactile personnalisée pour graveur laser (CNCjs + Raspberry Pi + écran 3.5\")",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test/run-test.js" },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "socket.io-client": "2.5.0",
+    "ws": "^8.17.0"
+  },
+  "devDependencies": { "socket.io": "2.5.0" }
+}

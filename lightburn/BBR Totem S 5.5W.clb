@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightBurnLibrary DisplayName="BBR Totem S 5.5W v5">
+    <Material name="Acrylique opaque">
+        <Entry Thickness="3.0000" Desc="Gravure - 70 % @ 2000">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="70"/>
+                <speed Value="33.3333"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="3.0000" Desc="Decoupe - 100 % @ 200 x8">
+            <CutSetting type="Cut">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="100"/>
+                <maxPower Value="100"/>
+                <speed Value="3.3333"/>
+                <numPasses Value="8"/>
+                <priority Value="0"/>
+                <runBlower Value="1"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+    <Material name="Aluminium anodise">
+        <Entry Thickness="1.0000" Desc="Marquage - 100 % @ 1000">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="100"/>
+                <speed Value="16.6667"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+    <Material name="Ardoise">
+        <Entry Thickness="5.0000" Desc="Gravure blanche - 85 % @ 1500">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="85"/>
+                <speed Value="25.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+    <Material name="Bambou">
+        <Entry Thickness="10.0000" Desc="Gravure - 70 % @ 3000">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="70"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+    <Material name="Bois dur">
+        <Entry Thickness="3.0000" Desc="Gravure - 80 % @ 3000">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="80"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+    <Material name="Carton kraft">
+        <Entry Thickness="2.0000" Desc="Gravure - 20 % @ 3000">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="20"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="2.0000" Desc="Decoupe - 100 % @ 400">
+            <CutSetting type="Cut">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="100"/>
+                <maxPower Value="100"/>
+                <speed Value="6.6667"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+    <Material name="Contreplaque">
+        <Entry Thickness="3.0000" Desc="Gravure - 40 % @ 3000">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="40"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="3.0000" Desc="Gravure tres foncee - 100 % @ 3000">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="100"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="3.0000" Desc="Decoupe peuplier - 100 % @ 300 x4">
+            <CutSetting type="Cut">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="100"/>
+                <maxPower Value="100"/>
+                <speed Value="5.0000"/>
+                <numPasses Value="4"/>
+                <priority Value="0"/>
+                <runBlower Value="1"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+    <Material name="Contreplaque bouleau">
+        <Entry Thickness="3.0000" Desc="Decoupe Micro Center Totem S - 100 % @ 360 x8">
+            <CutSetting type="Cut">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="100"/>
+                <maxPower Value="100"/>
+                <speed Value="6.0000"/>
+                <numPasses Value="8"/>
+                <priority Value="0"/>
+                <runBlower Value="1"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+    <Material name="Cuir vegetal">
+        <Entry Thickness="2.0000" Desc="Gravure - 30 % @ 3000">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="30"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="2.0000" Desc="Decoupe Micro Center Totem S - 100 % @ 360 x3">
+            <CutSetting type="Cut">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="100"/>
+                <maxPower Value="100"/>
+                <speed Value="6.0000"/>
+                <numPasses Value="3"/>
+                <priority Value="0"/>
+                <runBlower Value="1"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+    <Material name="Feutrine">
+        <Entry Thickness="3.0000" Desc="Decoupe - 100 % @ 800 x2">
+            <CutSetting type="Cut">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="100"/>
+                <maxPower Value="100"/>
+                <speed Value="13.3333"/>
+                <numPasses Value="2"/>
+                <priority Value="0"/>
+                <runBlower Value="1"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+    <Material name="HDF MDF">
+        <Entry Thickness="3.0000" Desc="Gravure noir - 35 % @ 3000 (ancienne focale - a retester a 2 mm)">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="35"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="3.0000" Desc="Gravure brun - 22 % @ 3000 (ancienne focale - a retester a 2 mm)">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="22"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="3.0000" Desc="Traits fins - 25 % @ 3000">
+            <CutSetting type="Cut">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="25"/>
+                <maxPower Value="25"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="3.0000" Desc="Traits forts et textes - 45 % @ 1800 (constante)">
+            <CutSetting type="Cut">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="45"/>
+                <maxPower Value="45"/>
+                <speed Value="30.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <constantPower Value="1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="3.0000" Desc="Decoupe TESTE - 100 % @ 150 x5 - capot 1,5 mm">
+            <CutSetting type="Cut">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="100"/>
+                <maxPower Value="100"/>
+                <speed Value="2.5000"/>
+                <numPasses Value="5"/>
+                <priority Value="0"/>
+                <runBlower Value="1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="3.0000" Desc="Decoupe securite - 100 % @ 150 x6 - capot 1,5 mm">
+            <CutSetting type="Cut">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="100"/>
+                <maxPower Value="100"/>
+                <speed Value="2.5000"/>
+                <numPasses Value="6"/>
+                <priority Value="0"/>
+                <runBlower Value="1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="3.0000" Desc="Decoupe alternative TESTEE - 100 % @ 200 x7">
+            <CutSetting type="Cut">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="100"/>
+                <maxPower Value="100"/>
+                <speed Value="3.3333"/>
+                <numPasses Value="7"/>
+                <priority Value="0"/>
+                <runBlower Value="1"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+    <Material name="Liege">
+        <Entry Thickness="3.0000" Desc="Gravure - 30 % @ 3000">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="30"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="3.0000" Desc="Decoupe - 100 % @ 400 x2">
+            <CutSetting type="Cut">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="100"/>
+                <maxPower Value="100"/>
+                <speed Value="6.6667"/>
+                <numPasses Value="2"/>
+                <priority Value="0"/>
+                <runBlower Value="1"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+    <Material name="Metal peint">
+        <Entry Thickness="1.0000" Desc="Decapage peinture - 90 % @ 1500">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="90"/>
+                <speed Value="25.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+    <Material name="Papier">
+        <Entry Thickness="0.3000" Desc="Decoupe Micro Center Totem S - 100 % @ 1200">
+            <CutSetting type="Cut">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="100"/>
+                <maxPower Value="100"/>
+                <speed Value="20.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+    <Material name="Polymere noir">
+        <Entry Thickness="2.0000" Desc="Gravure chargeur - 15 % @ 3000">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="15"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+    <Material name="Toile canvas">
+        <Entry Thickness="0.5000" Desc="Decoupe Micro Center Totem S - 100 % @ 360">
+            <CutSetting type="Cut">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="100"/>
+                <maxPower Value="100"/>
+                <speed Value="6.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+            </CutSetting>
+        </Entry>
+    </Material>
+</LightBurnLibrary>

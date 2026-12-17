@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="fr" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BBR Maker · Laser</title>
+<link rel="icon" href="logo.webp">
+<style>
+:root{--bg:#060f24;--p:#0d1d40;--p2:#12285a;--l:#1d3a78;--t:#eef3ff;--m:#93a6cc;--y:#ffc93c;--b:#2f7bff;--g:#3ddc84;--r:#ff4d4d;--o:#ff9f1c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--t);font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+#app{display:grid;grid-template-columns:290px 1fr 330px;grid-template-rows:54px 1fr;height:100vh;gap:10px;padding:0 10px 10px}
+header{grid-column:1/4;display:flex;align-items:center;gap:10px;padding:0 4px;border-bottom:1px solid var(--l)}
+header img{width:34px;height:34px}
+.brand{font-weight:900;font-size:17px;letter-spacing:.5px}.brand b{color:var(--y)}.brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--m);font-weight:700}
+.pill{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--p2);border:1px solid var(--l);transition:background .25s,color .25s}
+.pill.ok,.pill.idle{background:rgba(61,220,132,.15);color:var(--g);border-color:rgba(61,220,132,.4)}
+.pill.run{background:rgba(255,159,28,.15);color:var(--o);border-color:rgba(255,159,28,.5)}
+.pill.alm,.pill.bad{background:rgba(255,77,77,.15);color:var(--r);border-color:rgba(255,77,77,.5)}
+.pill.on{background:var(--r);color:#fff}
+.sp{flex:1}
+#estop{background:linear-gradient(#ff5b5b,#d42020);color:#fff;font-weight:900;font-size:15px;padding:9px 22px;border-radius:10px;box-shadow:0 0 0 2px rgba(255,255,255,.15),0 4px 14px rgba(255,40,40,.35);letter-spacing:1px}
+#estop:active{transform:scale(.96)}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0}
+.c{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:10px 12px;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h3{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--y);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+h3 .r{margin-left:auto;color:var(--m);letter-spacing:0;text-transform:none;font-weight:600}
+.btn{background:var(--p2);border:1px solid var(--l);border-radius:9px;padding:8px 10px;font-weight:700;transition:transform .08s,background .15s,opacity .15s;min-height:38px}
+.btn:hover:not(:disabled){background:var(--l)}
+.btn:active:not(:disabled){transform:scale(.95)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.go{background:linear-gradient(#3b8bff,#1f5fd6);border-color:#4d94ff}
+.btn.w{background:linear-gradient(#ffd45e,#f0a91c);color:#1b1300;border-color:#ffd45e}
+.btn.r{background:linear-gradient(#ff6a6a,#d63030);border-color:#ff7b7b}
+.btn.on{background:var(--b);border-color:#7fb0ff}
+.row{display:flex;gap:6px}.row>*{flex:1}
+.pos{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.pos span{color:var(--m);font-size:15px;margin-right:4px}
+.sub{font-size:12px;color:var(--m)}
+.jog{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.jog .btn{min-height:52px;font-size:18px}
+.steps{display:flex;gap:4px;margin-top:2px}.steps .btn{flex:1;min-height:32px;padding:4px}
+.ovr{display:grid;grid-template-columns:70px 1fr 44px 44px 44px;gap:6px;align-items:center;margin-top:6px}
+.ovr b{white-space:nowrap;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
+#viz{position:relative;padding:0;overflow:hidden;display:flex;flex-direction:column}
+#cv{flex:1;display:block;width:100%;min-height:0;cursor:grab}
+#cv:active{cursor:grabbing}
+.vtools{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.vtools .btn{min-height:30px;padding:4px 10px;font-size:12px;background:rgba(13,29,64,.85)}
+.vinfo{position:absolute;top:10px;left:12px;font-size:12px;color:var(--m);pointer-events:none}
+.vinfo b{color:var(--t)}
+.job{border-top:1px solid var(--l);padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center}
+.job .fn{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jb{display:flex;gap:6px}.jb .btn{min-width:86px}
+.bar{grid-column:1/3;height:12px;border-radius:99px;background:#0a1734;border:1px solid var(--l);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f7bff,#ffc93c);transition:width .5s ease}
+.stats{grid-column:1/3;display:flex;gap:18px;font-size:13px;color:var(--m);font-variant-numeric:tabular-nums}
+.stats b{color:var(--t);font-size:15px;margin-left:4px}
+.stats .big{color:var(--y)}
+#files{flex:1;min-height:120px;display:flex;flex-direction:column}
+#fl{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px;padding-right:2px}
+#fl button{text-align:left;background:var(--p2);border:1px solid transparent;border-radius:8px;padding:7px 9px;transition:background .15s,border-color .15s}
+#fl button:hover{background:var(--l)}
+#fl button.on{border-color:var(--y);background:#1b3270}
+#fl small{display:block;color:var(--m);font-size:11px}
+#cons{height:34%;min-height:170px;display:flex;flex-direction:column}
+#lg{flex:1;overflow:auto;font:12px/1.4 ui-monospace,Consolas,monospace;background:#050c1e;border-radius:8px;padding:6px 8px;color:#b8c6e6;user-select:text}
+#lg .o{color:#7fb0ff}#lg .e{color:var(--r)}
+.in{display:flex;gap:6px;margin-top:6px}
+.in input{flex:1;background:#050c1e;border:1px solid var(--l);border-radius:8px;color:var(--t);padding:7px 9px;font:13px ui-monospace,Consolas,monospace}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--y);color:#1b1300;font-weight:800;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:30;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.banner{display:none;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;font-weight:700}
+#alarm{background:rgba(255,77,77,.15);border:1px solid rgba(255,77,77,.6);color:#ffb3b3}
+#wifi{background:rgba(47,123,255,.15);border:1px solid rgba(47,123,255,.6)}
+.keys{font-size:11px;color:var(--m);margin-top:6px}
+kbd{background:var(--p2);border:1px solid var(--l);border-radius:4px;padding:0 4px;font-size:11px}
+@media (max-width:1250px){#app{grid-template-columns:260px 1fr 280px}.pos{font-size:24px}}
+#cvw{position:relative;flex:1;min-height:0;display:flex}
+#cam{position:absolute;right:10px;bottom:10px;width:min(360px,45%);aspect-ratio:4/3;background:#000;border:2px solid var(--l);border-radius:10px;overflow:hidden;display:none;z-index:3;box-shadow:0 8px 26px rgba(0,0,0,.5);transition:all .25s ease;cursor:pointer}
+#cam.big{left:10px;top:44px;right:10px;bottom:10px;width:auto;aspect-ratio:auto}
+#cam img{width:100%;height:100%;object-fit:contain;display:block}
+#camst{position:absolute;left:8px;bottom:6px;font-size:11px;font-weight:700;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:6px;color:#fff}
+#camst.live::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--r);margin-right:5px;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.25}}
+
+/* ===== AJOUTS : panneau Réglages ===== */
+#rg{position:fixed;inset:0;background:rgba(2,8,22,.72);display:none;z-index:40;align-items:center;justify-content:center}
+#rg.on{display:flex}
+#rgp{width:min(860px,94vw);max-height:90vh;display:flex;flex-direction:column;background:var(--p);border:1px solid var(--l);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#rgh{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--l);align-items:center}
+#rgh .btn{min-height:34px}
+#rgb{padding:14px 16px;overflow:auto}
+.tab{display:none}.tab.on{display:block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:var(--p2);border:1px solid var(--l);border-radius:10px;padding:10px 12px}
+.box h4{font-size:12px;color:var(--y);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.box p,.box li{font-size:13px;color:#c9d5f0;margin:4px 0}.box ol{padding-left:18px}
+.f{display:flex;gap:6px;align-items:center;margin:6px 0}.f label{min-width:90px;color:var(--m);font-size:12px}
+.f input,.f select{width:90px;background:#050c1e;border:1px solid var(--l);border-radius:7px;color:var(--t);padding:6px 8px;font:13px ui-monospace,Consolas,monospace}
+.big2{font-size:26px;font-weight:900;color:var(--y)}
+table.gs{width:100%;border-collapse:collapse;font-size:13px}
+table.gs td,table.gs th{padding:5px 6px;border-bottom:1px solid var(--l);text-align:left}
+table.gs th{color:var(--m);font-weight:600;font-size:11px;text-transform:uppercase}
+table.gs input{width:80px;background:#050c1e;border:1px solid var(--l);border-radius:6px;color:var(--t);padding:4px 6px}
+.okv{color:var(--g);font-weight:800}.kov{color:var(--o);font-weight:800}
+#chk{position:fixed;inset:0;background:rgba(2,8,22,.72);display:none;z-index:50;align-items:center;justify-content:center}
+#chk.on{display:flex}
+#chk .box{width:min(420px,92vw);background:var(--p);padding:16px}
+#chk label{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:15px}
+#chk input{width:20px;height:20px}
+</style><style>#cam img{transform:rotate(180deg)}</style></head><body>
+<div id="app">
+<header>
+ <img src="logo.webp" alt="">
+ <div class="brand">B<b>B</b>R MAKER<small>LASER EDITION</small></div>
+ <span class="pill" id="cn">hors ligne</span>
+ <span class="pill" id="st">Inconnu</span>
+ <span class="pill" id="og">ORIGINE ?</span>
+ <span class="pill" id="lp">laser OFF</span>
+ <span class="pill" id="tp">Pi —</span>
+ <div class="sp"></div>
+ <button class="btn" id="rgopen" style="min-height:32px">⚙ Réglages</button>
+ <a class="pill" href="index.html?mini=1" style="text-decoration:none;color:var(--m)">Version tactile</a>
+ <button id="estop" title="Touche Échap">ARRÊT</button>
+</header>
+
+<div class="col">
+ <div class="c"><h3>Position <span class="r" id="es">Origine : à faire</span></h3>
+  <div class="pos"><span>X</span><b id="px">0.00</b></div>
+  <div class="pos"><span>Y</span><b id="py">0.00</b></div>
+  <div class="row" style="margin-top:8px"><button class="btn w" id="home">Origine</button><button class="btn" id="center">Centre</button></div>
+  <div class="row" style="margin-top:6px"><button class="btn" id="zero">Zéro XY ici</button><button class="btn r" id="unlock" style="display:none">Débloquer</button></div>
+ </div>
+ <div class="c"><h3>Déplacer <span class="r" id="stv">pas 1 mm</span></h3>
+  <div class="steps"><button class="btn" data-s="0.1">0,1</button><button class="btn on" data-s="1">1</button><button class="btn" data-s="10">10</button><button class="btn" data-s="50">50</button></div>
+  <div class="jog">
+   <span></span><button class="btn" data-j="0,1">▲ Y+</button><span></span>
+   <button class="btn" data-j="-1,0">◀ X−</button><button class="btn" id="goto0" title="Aller au zéro">⌂</button><button class="btn" data-j="1,0">X+ ▶</button>
+   <span></span><button class="btn" data-j="0,-1">▼ Y−</button><span></span>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="plh" title="Centre le fichier chargé sous la croix rouge">Fichier sous la croix ✚</button><button class="btn" id="plr" title="Remet le fichier à sa place d'origine">↺ Place d'origine</button></div>
+  <div class="sub" id="plinfo" style="margin-top:4px"></div>
+  <div class="keys">Clavier : <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> déplacer · <kbd>Échap</kbd> ARRÊT</div>
+ </div>
+ <div class="c"><h3>Pendant la gravure</h3>
+  <div class="ovr"><span class="sub">Vitesse</span><b id="ovf">100 %</b><button class="btn" data-o="feed,-10">−</button><button class="btn" data-o="feed,10">+</button><button class="btn" data-o="feed,0">↺</button></div>
+  <div class="ovr"><span class="sub">Puissance</span><b id="ovs">100 %</b><button class="btn" data-o="spindle,-10">−</button><button class="btn" data-o="spindle,10">+</button><button class="btn" data-o="spindle,0">↺</button></div>
+ </div>
+</div>
+
+<div class="col">
+ <div class="banner" id="alarm">⚠ Alarme : la carte est bloquée. <button class="btn r" id="unlock2" style="margin-left:auto">Débloquer</button></div>
+ <div class="banner" id="wifi">📶 <span id="wtxt">Laser piloté par LaserGRBL</span><button class="btn" id="wrel" style="margin-left:auto">Reprendre la main</button></div>
+ <div class="c" id="viz" style="flex:1;min-height:0">
+  <div id="cvw"><canvas id="cv"></canvas><div id="cam"><img id="camimg" alt=""><span id="camst">Caméra…</span></div></div>
+  <div class="vinfo" id="vinfo">Aperçu</div>
+  <div class="vtools"><button class="btn" id="camb">Caméra</button><button class="btn" id="fit">Ajuster</button><button class="btn" id="follow">Suivre la tête</button></div>
+  <div class="job">
+   <div class="fn" id="fn">Aucun fichier</div>
+   <div class="jb"><button class="btn" id="frame" title="La croix rouge suit le contour du dessin">Cadrer</button><button class="btn" id="frameh" title="Rectangle autour du dessin">Cadrer ▭</button><button class="btn" id="framel" title="Le laser trace le contour à 1 % (lunettes !)">Cadrer 1 %</button><button class="btn go" id="start">▶ Lancer</button><button class="btn w" id="pause">❚❚ Pause</button><button class="btn go" id="resume">▶ Suite</button><button class="btn r" id="stop">■ Stop</button></div>
+   <div class="bar"><i id="pb"></i></div>
+   <div class="stats"><span>Progression<b class="big" id="pct">0 %</b></span><span>Lignes<b id="ln">0 / 0</b></span><span>Écoulé<b id="el">0:00</b></span><span>Durée estimée<b id="du">—</b></span><span>Restant<b id="rm">—</b></span><span>Fin vers<b id="eta">—</b></span></div>
+  </div>
+ </div>
+</div>
+
+<div class="col">
+ <div class="c" id="files"><h3>Fichiers <span class="r"><button class="btn" id="fref" style="min-height:26px;padding:2px 8px;font-size:12px">Actualiser</button></span></h3>
+  <div id="fl"></div>
+  <button class="btn go" id="fload" style="margin-top:8px" disabled>Charger le fichier</button>
+ </div>
+ <div class="c" id="cons"><h3>Console <span class="r"><button class="btn" id="cclr" style="min-height:26px;padding:2px 8px;font-size:12px">Vider</button></span></h3>
+  <div id="lg"></div>
+  <div class="in"><input id="ci" placeholder="G0 X10 · $$ · ?" spellcheck="false"><button class="btn go" id="csend">OK</button></div>
+ </div>
+</div>
+</div>
+
+<div id="rg"><div id="rgp">
+ <div id="rgh"><b style="color:var(--y);margin-right:6px">⚙ RÉGLAGES</b>
+  <button class="btn on" data-t="tp1">Placement</button><button class="btn" data-t="tp2">Focale</button><button class="btn" data-t="tp3">Croix rouge</button><button class="btn" data-t="tp4">Machine $$</button>
+  <span class="sp"></span><button class="btn r" id="rgclose">Fermer</button></div>
+ <div id="rgb">
+  <div class="tab on" id="tp1"><div class="g2">
+   <div class="box"><h4>Aller à une position</h4>
+    <div class="f"><label>X (mm)</label><input id="gx" type="number" step="0.1"><label style="min-width:20px">Y</label><input id="gy" type="number" step="0.1"><button class="btn go" id="ggo">Aller</button></div>
+    <div class="row"><button class="btn" id="gctr">Centre machine</button><button class="btn" id="gl2c" title="Le laser va là où visait la croix">Laser → croix</button></div>
+    <p class="sub">Centre = X<span id="ccx"></span> Y<span id="ccy"></span> (après Origine).</p></div>
+   <div class="box"><h4>Placer le fichier sur la pièce</h4>
+    <ol><li>Charge ton fichier.</li><li>Avec les flèches, amène la <b>croix rouge</b> au milieu de ta pièce.</li><li>Clique <b>Fichier sous la croix</b>.</li><li><b>Cadrer</b> pour vérifier, puis Lancer.</li></ol>
+    <div class="row"><button class="btn go" id="plh2">Fichier sous la croix ✚</button><button class="btn" id="plh3">Fichier sous la tête</button></div>
+    <div class="row" style="margin-top:6px"><button class="btn" id="plr2">↺ Place d'origine du fichier</button></div>
+    <p class="sub" id="plinfo2"></p></div>
+  </div></div>
+  <div class="tab" id="tp2"><div class="g2">
+   <div class="box"><h4>1 · Régler la hauteur à la cale</h4>
+    <div class="big2"><span id="fh">20</span> mm</div>
+    <ol><li>Pose la pièce, glisse la cale entre le <b>bas du capot rouge</b> et le <b>dessus de la pièce</b>.</li><li>Desserre la molette Z, descends le module sur la cale, resserre.</li><li>Retire la cale.</li></ol>
+    <div class="f"><label>Ma cale</label><select id="fhs"><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option></select><button class="btn" id="fhsave">Enregistrer</button></div>
+    <p class="sub">20 mm sans plaque d'air assist · 17 mm avec la plaque de 3 mm · découpe : 1 à 1,5 mm de moins.</p></div>
+   <div class="box"><h4>2 · Vérifier : test de la rampe</h4>
+    <ol><li>Pose une chute <b>inclinée</b> (bout droit levé de 10 mm), dans le sens gauche-droite.</li><li>Règle la cale au <b>milieu</b>, puis mets la tête au <b>bout gauche</b>.</li><li>Lunettes ! Lance le trait.</li><li>Là où le trait est le plus fin = bonne hauteur : va dessus et mesure à la multicale.</li></ol>
+    <div class="f"><label>Longueur</label><input id="rl" type="number" value="140"><label style="min-width:50px">Puiss. %</label><input id="rp" type="number" value="20"></div>
+    <div class="row"><button class="btn w" id="rgo">Tracer le trait →</button></div>
+    <h4 style="margin-top:12px">Ou test en escalier</h4>
+    <p>7 traits, pause entre chaque : tu tournes la molette d'un quart de tour, puis Suite.</p>
+    <div class="row"><button class="btn" id="fst">Charger le test escalier</button></div></div>
+  </div></div>
+  <div class="tab" id="tp3"><div class="g2">
+   <div class="box"><h4>Décalage actuel</h4>
+    <div class="big2">X <span id="pdx">0</span> · Y <span id="pdy">0</span> mm</div>
+    <p class="sub">La croix rouge vise à côté du vrai point laser. Une fois mesuré, BBR corrige le cadrage et le placement.</p>
+    <div class="f"><label>Saisie</label><input id="pix" type="number" step="0.1" placeholder="X"><input id="piy" type="number" step="0.1" placeholder="Y"><button class="btn" id="pset">OK</button></div></div>
+   <div class="box"><h4>Mesurer (2 min)</h4>
+    <ol><li>Pose une chute, hauteur réglée à la cale. <b>Lunettes.</b></li><li><b>Faire un point</b> : le laser marque un petit point.</li><li>Avec les flèches (pas 1 puis 0,1), amène la <b>croix rouge pile sur le point</b>.</li><li><b>Enregistrer</b>.</li></ol>
+    <div class="row"><button class="btn w" id="pfire">1 · Faire un point</button><button class="btn go" id="psave">2 · Enregistrer</button></div>
+    <div class="steps" style="margin-top:8px"><button class="btn" data-pj="-1,0">◀</button><button class="btn" data-pj="0,1">▲</button><button class="btn" data-pj="0,-1">▼</button><button class="btn" data-pj="1,0">▶</button><select id="pjs" class="btn"><option value="0.1">0,1</option><option value="1" selected>1</option><option value="5">5</option></select></div>
+    <p class="sub" id="pmsg"></p></div>
+  </div></div>
+  <div class="tab" id="tp4">
+   <div class="row" style="margin-bottom:8px"><button class="btn" id="gread">Lire les réglages ($$)</button><span class="sub" style="align-self:center" id="gfw"></span></div>
+   <table class="gs"><thead><tr><th>Réglage</th><th>Rôle</th><th>Actuel</th><th>Conseillé</th><th>Nouveau</th><th></th></tr></thead><tbody id="gtb"></tbody></table>
+   <p class="sub" style="margin-top:8px">Seuls les réglages sûrs sont modifiables, machine à l'arrêt. $22 reste à 0 : tes fins de course sont sur Probe.</p>
+  </div>
+ </div></div></div>
+<div id="chk"><div class="box"><h4>Avant de lancer</h4>
+ <label><input type="checkbox" class="ck"> Lunettes 450 nm sur le nez</label>
+ <label><input type="checkbox" class="ck"> Air assist allumé</label>
+ <label><input type="checkbox" class="ck"> Hauteur réglée à la cale (<span id="chh">20</span> mm)</label>
+ <label><input type="checkbox" class="ck"> Cadrage vérifié</label>
+ <div class="row" style="margin-top:10px"><button class="btn" id="chno">Annuler</button><button class="btn go" id="chgo" disabled>▶ Lancer</button></div></div></div>
+<div id="toast"></div>
+<script>
+(function(){
+var S=null,ws=null,PV=null,step=1,SEL=null,$=function(i){return document.getElementById(i)},Q=function(s){return document.querySelectorAll(s)};
+function send(c,x){var m={type:'cmd',cmd:c};if(x)for(var k in x)m[k]=x[k];if(ws&&ws.readyState===1)ws.send(JSON.stringify(m));else toast('Pas de connexion au Pi')}
+var tt;function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},3000)}
+var GL={};function log(d,t){var gm=/^\$(\d+)=(-?[\d.]+)/.exec(t||'');if(d==='<'&&gm){GL[gm[1]]=gm[2];if(window._gt)clearTimeout(window._gt);window._gt=setTimeout(function(){if($('tp4').classList.contains('on'))gtable()},300)}var l=$('lg'),x=document.createElement('div');x.className=d==='>'?'o':(/^(error|ALARM)/i.test(t)?'e':'');x.textContent=d+' '+t;l.appendChild(x);while(l.childNodes.length>400)l.removeChild(l.firstChild);l.scrollTop=l.scrollHeight}
+function connect(){ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
+ ws.onopen=function(){$('cn').textContent='Pi connecté';$('cn').className='pill ok';send('files2')};
+ ws.onclose=function(){$('cn').textContent='Pi hors ligne';$('cn').className='pill bad';setTimeout(connect,2000)};
+ ws.onmessage=function(e){var m=JSON.parse(e.data);
+  if(m.type==='state'){S=m.state;render()}
+  else if(m.type==='console'){if(m.lines){if(!m.lines.length)$('lg').innerHTML='';m.lines.forEach(function(l){log(l.dir,l.text)})}if(m.line)log(m.line.dir,m.line.text)}
+  else if(m.type==='preview'){PV=m.preview;fitView();}
+  else if(m.type==='files2'){files(m.files)}
+  else if(m.type==='files'){send('files2')}}}
+function fmt(ms){if(!ms||ms<0)return '—';var s=Math.round(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);s=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}
+var lastMsg='',lastRecv=null;
+function render(){var a=S.activeState||'Inconnu',wf=S.workflow||'idle',run=wf==='running',f=S.file||{},O=S.origin||{};
+ $('st').textContent=a;$('st').className='pill '+(/^Idle/.test(a)?'idle':(/^Alarm/.test(a)?'alm':(/^(Run|Jog|Home)/.test(a)?'run':'')));
+ var alm=/^Alarm/.test(a);$('alarm').style.display=alm?'flex':'none';$('unlock').style.display=alm?'':'none';
+ $('og').textContent=O.running?'ORIGINE…':(O.done?'ORIGINE ✓':'ORIGINE ?');$('og').className='pill '+(O.running?'run':(O.done?'ok':''));
+ $('es').textContent='Origine : '+(O.running?'en cours':(O.done?'OK':'à faire'));
+ $('lp').textContent=S.laserOn?'laser ON':'laser OFF';$('lp').className='pill'+(S.laserOn?' on':'');
+ $('tp').textContent='Pi '+(S.pi&&S.pi.temp!=null?S.pi.temp.toFixed(0)+' °C':'—');
+ var W=S.wifi||{};$('wifi').style.display=W.active?'flex':'none';if(W.active)$('wtxt').textContent='Laser piloté par LaserGRBL depuis '+(W.who||'le PC')+' · '+(W.grbl||'');
+ $('home').disabled=!!O.running||run;$('center').disabled=!O.done||run;
+ $('fn').textContent=f.name||'Aucun fichier';
+ $('start').disabled=run||wf==='paused'||!f.name;$('pause').disabled=!run;$('resume').disabled=wf!=='paused';$('stop').disabled=wf==='idle';$('frame').disabled=run||!f.name;
+ var sd=S.sender||{},pc=sd.total?Math.min(100,100*(sd.received||sd.sent)/sd.total):0;
+ $('pb').style.width=pc.toFixed(1)+'%';$('pct').textContent=(wf==='idle'&&!sd.sent?0:pc.toFixed(pc<10?1:0))+' %';
+ $('ln').textContent=(sd.received||0)+' / '+(sd.total||0);$('el').textContent=fmt(sd.elapsedTime);$('rm').textContent=run||wf==='paused'?(sd.estRemain!=null?fmt(sd.estRemain*1000):fmt(sd.remainingTime)):(f.est?fmt(f.est*1000):'—');$('du').textContent=f.est?'≈ '+fmt(f.est*1000):'—';
+ var _rem=sd.estRemain!=null?sd.estRemain*1000:sd.remainingTime;$('eta').textContent=(run&&_rem)?new Date(Date.now()+_rem).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'—';
+ var ov=S.ov||[100,100,100];$('ovf').textContent=ov[0]+' %';$('ovs').textContent=ov[2]+' %';
+ Q('[data-j],#goto0,#zero').forEach(function(b){b.disabled=run});
+ if(S.message&&S.message!==lastMsg)toast(S.message);lastMsg=S.message||'';
+ if(S.recv){if(lastRecv!=null&&S.recv.n!==lastRecv){send('files2');toast('Fichier reçu du PC : '+S.recv.name)}lastRecv=S.recv.n}
+ tgt.x=Number((S.wpos||{}).x)||0;tgt.y=Number((S.wpos||{}).y)||0;
+}
+function files(list){var fl=$('fl');fl.innerHTML='';if(!list.length){fl.innerHTML='<div class="sub">Aucun fichier. Enregistre depuis LaserGRBL dans L:\\</div>';}
+ list.forEach(function(f){var b=document.createElement('button');b.className=f.name===SEL?'on':'';var t=document.createElement('div');t.textContent=f.name;var s=document.createElement('small');
+  s.textContent=(f.size>1048576?(f.size/1048576).toFixed(1)+' Mo':Math.max(1,Math.round(f.size/1024))+' ko')+' · '+new Date(f.mtime).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  b.appendChild(t);b.appendChild(s);b.onclick=function(){SEL=f.name;Q('#fl button').forEach(function(x){x.classList.toggle('on',x===b)});$('fload').disabled=false};
+  b.ondblclick=function(){SEL=f.name;load()};fl.appendChild(b)})}
+function load(){if(!SEL)return;if(S&&S.workflow!=='idle'){toast('Travail en cours');return}send('load',{name:SEL});toast('Chargement : '+SEL)}
+// ------------------------------------------------ aperçu
+var cv=$('cv'),cx=cv.getContext('2d'),view={s:2,ox:0,oy:0},tgt={x:0,y:0},head={x:0,y:0},follow=false,dpr=1,W=0,H=0;
+function resize(){var r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+new ResizeObserver(function(){var first=!W;resize();if(first)fitView()}).observe(cv);
+function fitView(){if(!W)return;var b=PV&&PV.bbox,x0,y0,x1,y1;
+ if(b&&isFinite(b.minX)){x0=b.minX;y0=b.minY;x1=b.maxX;y1=b.maxY}else{x0=head.x-50;x1=head.x+50;y0=head.y-50;y1=head.y+50}
+ var w=Math.max(x1-x0,10),h=Math.max(y1-y0,10),s=Math.min((W-60)/w,(H-60)/h);view.s=s;view.ox=W/2-(x0+w/2)*s;view.oy=H/2+(y0+h/2)*s}
+function sx(x){return view.ox+x*view.s}function sy(y){return view.oy-y*view.s}
+function draw(){
+ head.x+=(tgt.x-head.x)*0.22;head.y+=(tgt.y-head.y)*0.22;if(Math.abs(tgt.x-head.x)<0.005)head.x=tgt.x;if(Math.abs(tgt.y-head.y)<0.005)head.y=tgt.y;
+ if(follow){view.ox+=(W/2-sx(head.x))*0.15;view.oy+=(H/2-sy(head.y))*0.15}
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ // grille
+ var g=view.s>6?1:(view.s>1.5?10:50),gx0=Math.floor(-view.ox/view.s/g)*g,gx1=(W-view.ox)/view.s,gy0=Math.floor((view.oy-H)/view.s/g)*g,gy1=view.oy/view.s;
+ cx.lineWidth=1;for(var x=gx0;x<=gx1;x+=g){cx.strokeStyle=(Math.round(x)%(g*10)===0)?'rgba(120,150,220,.22)':'rgba(120,150,220,.08)';cx.beginPath();cx.moveTo(Math.round(sx(x))+.5,0);cx.lineTo(Math.round(sx(x))+.5,H);cx.stroke()}
+ for(var y=gy0;y<=gy1;y+=g){cx.strokeStyle=(Math.round(y)%(g*10)===0)?'rgba(120,150,220,.22)':'rgba(120,150,220,.08)';cx.beginPath();cx.moveTo(0,Math.round(sy(y))+.5);cx.lineTo(W,Math.round(sy(y))+.5);cx.stroke()}
+ cx.strokeStyle='rgba(255,201,60,.5)';cx.beginPath();cx.moveTo(sx(0),0);cx.lineTo(sx(0),H);cx.moveTo(0,sy(0));cx.lineTo(W,sy(0));cx.stroke();
+ // fichier
+ if(PV&&PV.paths){var sd=(S&&S.sender)||{},f=(S&&S.file)||{},act=S&&S.workflow!=='idle'&&sd.total,thr=act?(sd.received||0)/sd.total*(PV.lines||f.lines||1):-1;
+  var b=PV.bbox;if(b&&isFinite(b.minX)){cx.setLineDash([5,4]);cx.strokeStyle='rgba(255,201,60,.55)';cx.strokeRect(sx(b.minX),sy(b.maxY),(b.maxX-b.minX)*view.s,(b.maxY-b.minY)*view.s);cx.setLineDash([])}
+  cx.lineWidth=Math.max(1,Math.min(2.2,view.s*0.25));cx.lineJoin='round';cx.lineCap='round';
+  for(var pass=0;pass<2;pass++){cx.strokeStyle=pass?'#ffb020':'#4f9bff';if(pass&&thr<0)break;cx.beginPath();
+   PV.paths.forEach(function(p){var open=false;for(var i=0;i+2<p.length;i+=3){var done=p[i+2]<=thr;if(done!==!!pass){open=false;continue}var X=sx(p[i]),Y=sy(p[i+1]);if(!open){cx.moveTo(X,Y);open=true}else cx.lineTo(X,Y)}});cx.stroke()}
+ }
+ // tête
+ var hx=sx(head.x),hy=sy(head.y),on=S&&S.laserOn;cx.strokeStyle=on?'#ff4d4d':'#3ddc84';cx.lineWidth=2;cx.beginPath();cx.arc(hx,hy,9,0,7);cx.moveTo(hx-16,hy);cx.lineTo(hx-4,hy);cx.moveTo(hx+4,hy);cx.lineTo(hx+16,hy);cx.moveTo(hx,hy-16);cx.lineTo(hx,hy-4);cx.moveTo(hx,hy+4);cx.lineTo(hx,hy+16);cx.stroke();
+ if(on){cx.fillStyle='rgba(255,77,77,.35)';cx.beginPath();cx.arc(hx,hy,5+2*Math.sin(Date.now()/120),0,7);cx.fill()}
+ $('px').textContent=head.x.toFixed(2);$('py').textContent=head.y.toFixed(2);
+ var b2=PV&&PV.bbox;$('vinfo').innerHTML=(b2&&isFinite(b2.minX)?'<b>'+(b2.maxX-b2.minX).toFixed(1)+' × '+(b2.maxY-b2.minY).toFixed(1)+' mm</b> · ':'')+'grille '+g+' mm · molette = zoom, glisser = déplacer la vue';
+ requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+var drag=null;cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY};follow=false;$('follow').classList.remove('on');cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',function(e){if(!drag)return;view.ox+=e.clientX-drag.x;view.oy+=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY}});
+cv.addEventListener('pointerup',function(){drag=null});cv.addEventListener('dblclick',fitView);
+cv.addEventListener('wheel',function(e){e.preventDefault();var r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,k=Math.exp(-e.deltaY*0.0015),ns=Math.max(0.2,Math.min(80,view.s*k));k=ns/view.s;view.ox=mx-(mx-view.ox)*k;view.oy=my-(my-view.oy)*k;view.s=ns},{passive:false});
+$('fit').onclick=function(){follow=false;$('follow').classList.remove('on');fitView()};
+$('follow').onclick=function(){follow=!follow;this.classList.toggle('on',follow)};
+// ------------------------------------------------ commandes
+$('estop').onclick=function(){send('stop');toast('ARRÊT envoyé')};
+$('home').onclick=function(){send('home')};$('center').onclick=function(){send('center')};$('zero').onclick=function(){send('zero')};$('goto0').onclick=function(){send('goto0')};
+$('unlock').onclick=$('unlock2').onclick=function(){send('unlock')};$('wrel').onclick=function(){send('wifi_release')};
+$('start').onclick=function(){send('start')};$('pause').onclick=function(){send('pause')};$('resume').onclick=function(){send('resume')};$('stop').onclick=function(){send('stop')};$('frame').onclick=function(){send('frame_shape',{cross:true})};
+$('fref').onclick=function(){send('files2')};$('fload').onclick=load;
+Q('[data-s]').forEach(function(b){b.onclick=function(){step=Number(b.dataset.s);Q('[data-s]').forEach(function(x){x.classList.toggle('on',x===b)});$('stv').textContent='pas '+String(step).replace('.',',')+' mm'}});
+Q('[data-j]').forEach(function(b){b.onclick=function(){var d=b.dataset.j.split(',');send('jog',{step:step,dx:+d[0],dy:+d[1]})}});
+Q('[data-o]').forEach(function(b){b.onclick=function(){var d=b.dataset.o.split(',');send('override',{target:d[0],delta:+d[1]})}});
+function cs(){var v=$('ci').value.trim();if(!v)return;send('console',{line:v});$('ci').value=''}
+$('csend').onclick=cs;$('ci').onkeydown=function(e){if(e.key==='Enter')cs()};$('cclr').onclick=function(){send('clearconsole')};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){send('stop');toast('ARRÊT envoyé');return}
+ if(document.activeElement===$('ci'))return;var k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+ if(k&&!(S&&S.workflow==='running')){e.preventDefault();if(!e.repeat)send('jog',{step:step,dx:k[0],dy:k[1]})}});
+// ------------------------------------------------ caméra du Pi (relayée par l'interface)
+var camMode=0,camOk=null,camRetry=null;try{camMode=Number(localStorage.getItem('bbr-cam')||0)}catch(e){}
+function camApply(){var c=$('cam'),im=$('camimg');clearTimeout(camRetry);
+ $('camb').textContent=['Caméra','Caméra : petite','Caméra : grande'][camMode];$('camb').classList.toggle('on',camMode>0);
+ try{localStorage.setItem('bbr-cam',camMode)}catch(e){}
+ if(!camMode){c.style.display='none';im.removeAttribute('src');return}
+ c.style.display='block';c.classList.toggle('big',camMode===2);
+ if(!im.getAttribute('src')){$('camst').className='';$('camst').textContent='Connexion à la caméra…';im.src='camera.mjpg?t='+Date.now()}}
+$('camimg').onload=function(){$('camst').className='live';$('camst').textContent='EN DIRECT'};
+$('camimg').onerror=function(){$('camst').className='';$('camst').textContent='Caméra déconnectée - nouvel essai…';var im=this;im.removeAttribute('src');clearTimeout(camRetry);camRetry=setTimeout(function(){if(camMode)camApply()},5000)};
+$('camb').onclick=function(){
+ if(camMode===0&&camOk!==true){fetch('api/camera').then(function(r){return r.json()}).then(function(j){camOk=!!j.ok;if(!j.ok){toast('Caméra introuvable sur le Pi (webcam branchée ? service caméra ?)');return}camMode=1;camApply()}).catch(function(){toast('Pi injoignable')});return}
+ camMode=(camMode+1)%3;camApply()};
+$('cam').ondblclick=function(){camMode=camMode===2?1:2;camApply()};
+if(camMode)camApply();
+
+// ------------------------------------------------ AJOUTS : réglages, placement, focale, croix, $$
+var GS=[['0','Durée impulsion pas (µs)','10',0],['1','Veille moteurs (ms)','25',0],['3','Inversion directions','2',0],['6','Inversion Probe','1',1],['22','Retour origine $H','0',1],['30','Puissance max (S)','1000',1],['31','Puissance min (S)','0',0],['32','Mode laser','1',1],['100','Pas/mm X','80',1],['101','Pas/mm Y','80',1],['110','Vitesse max X (mm/min)','6000',1],['111','Vitesse max Y (mm/min)','6000',1],['120','Accélération X (mm/s²)','500 (1000 possible)',1],['121','Accélération Y (mm/s²)','500 (1000 possible)',1],['130','Course X (mm)',String((S&&S.limits&&S.limits.workX)||302),1],['131','Course Y (mm)',String((S&&S.limits&&S.limits.workY)||303),1]];
+function gval(k){if(GL[k]!=null)return GL[k];var st=(S&&S.settings)||{};var v=st['$'+k];if(v==null)v=st[k];if(v==null&&st.settings){v=st.settings['$'+k];if(v==null)v=st.settings[k]}return v==null?'—':String(v)}
+function gtable(){var tb=$('gtb');tb.innerHTML='';GS.forEach(function(r){var tr=document.createElement('tr'),cur=gval(r[0]),ok=cur!=='—'&&parseFloat(cur)===parseFloat(r[2]);
+ tr.innerHTML='<td><b>$'+r[0]+'</b></td><td>'+r[1]+'</td><td class="'+(cur==='—'?'':(ok?'okv':'kov'))+'">'+cur+'</td><td>'+r[2]+'</td><td>'+(r[3]?'<input type="number" step="any">':'')+'</td><td>'+(r[3]?'<button class="btn">Écrire</button>':'')+'</td>';
+ if(r[3]){var inp=tr.querySelector('input');tr.querySelector('button').onclick=function(){var v=inp.value.trim();if(v==='')return;if(confirm('Écrire $'+r[0]+'='+v+' dans la carte ?'))send('grbl_set',{key:r[0],value:Number(v)})}}
+ tb.appendChild(tr)})}
+function rgTab(t){Q('[data-t]').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});Q('.tab').forEach(function(x){x.classList.toggle('on',x.id===t)});if(t==='tp4'){gtable()}}
+Q('[data-t]').forEach(function(b){b.onclick=function(){rgTab(b.dataset.t)}});
+$('rgopen').onclick=function(){$('rg').classList.add('on');rgRender()};$('rgclose').onclick=function(){$('rg').classList.remove('on')};
+$('rg').onclick=function(e){if(e.target===this)this.classList.remove('on')};
+function rgRender(){if(!S)return;var P=S.pointer||{},F=S.focus||{},O=S.origin||{},PL=S.place||{};
+ $('pdx').textContent=P.dx||0;$('pdy').textContent=P.dy||0;$('fh').textContent=F.height||20;$('chh').textContent=F.height||20;$('fhs').value=String(F.height||20);
+ $('ccx').textContent=O.cx;$('ccy').textContent=O.cy;
+ var t=(PL.x||PL.y)?'Fichier déplacé de X '+PL.x+' / Y '+PL.y+' mm':'Fichier à sa place d\'origine';$('plinfo').textContent=t;$('plinfo2').textContent=t;
+ $('pmsg').textContent=P.measuring?'Point fait : amène la croix dessus puis Enregistrer.':'';
+ if($('tp4').classList.contains('on'))gtable();$('gfw').textContent=S.fw?('Firmware : '+S.fw):''}
+var _r=render;render=function(){_r();rgRender();var f=(S&&S.file)||{},run=S&&S.workflow==='running';['framel','plh','frameh'].forEach(function(i){$(i).disabled=run||!f.name})};
+$('ggo').onclick=function(){send('goto',{x:Number($('gx').value),y:Number($('gy').value)})};
+$('gctr').onclick=function(){send('center')};$('gl2c').onclick=function(){send('laser_to_cross')};
+$('plh').onclick=$('plh2').onclick=function(){send('place_here',{cross:true})};$('plh3').onclick=function(){send('place_here',{cross:false})};
+$('plr').onclick=$('plr2').onclick=function(){send('place_reset')};
+$('frameh').onclick=function(){send('frame',{cross:true})};
+$('framel').onclick=function(){if(confirm('Le laser va tracer le cadre à 1 %. Lunettes sur le nez ?'))send('frame_laser')};
+$('fhsave').onclick=function(){send('focus_set',{height:Number($('fhs').value)})};
+$('rgo').onclick=function(){if(confirm('Le laser va tracer un trait de '+$('rl').value+' mm vers la droite à '+$('rp').value+' %. Lunettes sur le nez ?'))send('ramp_test',{length:Number($('rl').value),percent:Number($('rp').value)})};
+$('fst').onclick=function(){send('focus_test',{lines:7,percent:25,feed:1200});toast('Test escalier chargé : Cadrer puis Lancer')};
+$('pfire').onclick=function(){if(confirm('Le laser va faire un petit point. Lunettes sur le nez ?'))send('pointer_fire')};
+$('psave').onclick=function(){send('pointer_save')};
+$('pset').onclick=function(){send('pointer_set',{dx:Number($('pix').value),dy:Number($('piy').value)})};
+Q('[data-pj]').forEach(function(b){b.onclick=function(){var d=b.dataset.pj.split(',');send('jog',{step:Number($('pjs').value),dx:+d[0],dy:+d[1]})}});
+$('gread').onclick=function(){send('settings');setTimeout(gtable,1500)};
+// liste de contrôle avant de lancer
+Q('.ck').forEach(function(c){c.onchange=function(){var all=true;Q('.ck').forEach(function(x){if(!x.checked)all=false});$('chgo').disabled=!all}});
+$('start').onclick=function(){Q('.ck').forEach(function(x){x.checked=false});$('chgo').disabled=true;$('chk').classList.add('on')};
+$('chno').onclick=function(){$('chk').classList.remove('on')};
+$('chgo').onclick=function(){$('chk').classList.remove('on');send('start')};
+
+connect();
+})();
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+[Unit]
+Description=BBR Maker - interface laser (CNCjs)
+After=network.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__DIR__
+ExecStart=/usr/bin/env node __DIR__/server.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

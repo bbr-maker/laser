@@ -1,0 +1,4 @@
+node_modules/
+laser-ui/config.json
+logs/
+*.bak*

@@ -1,0 +1,80 @@
+{
+  "uiPort": 3000,
+  "listen": "0.0.0.0",
+  "cncjs": {
+    "host": "localhost",
+    "port": 8000,
+    "serialPort": "/dev/ttyUSB0",
+    "baudrate": 115200,
+    "controllerType": "Grbl"
+  },
+  "gcodeDir": "~/gcode",
+  "machine": {
+    "sMax": 1000,
+    "workX": 302,
+    "workY": 303
+  },
+  "jog": {
+    "feed": 3000
+  },
+  "laser": {
+    "testMaxPercent": 4,
+    "testSeconds": 3
+  },
+  "frame": {
+    "feed": 3000,
+    "laserPercent": 1
+  },
+  "board": {
+    "endstops": false,
+    "softLimits": true,
+    "manualZero": false,
+    "probeOrigin": true,
+    "requireOrigin": true
+  },
+  "macros": [
+    {
+      "name": "Debloquer",
+      "gcode": [
+        "$X"
+      ]
+    },
+    {
+      "name": "Lire $$",
+      "gcode": [
+        "$$"
+      ]
+    },
+    {
+      "name": "Statut ?",
+      "gcode": [
+        "?"
+      ]
+    }
+  ],
+  "origin": {
+    "fast": 1500,
+    "slow": 150,
+    "maxDist": 450,
+    "back": 3,
+    "centerX": 151,
+    "centerY": 151.5,
+    "gotoCenter": true,
+    "beforeStart": false
+  },
+  "ui": {
+    "version": "V2.0"
+  },
+  "grblSettings": {
+    "5": 0,
+    "21": 0,
+    "22": 0
+  },
+  "pointer": {
+    "dx": 0,
+    "dy": 0
+  },
+  "focus": {
+    "height": 2
+  }
+}
