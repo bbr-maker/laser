@@ -39,7 +39,7 @@ const DEFAULTS = {
   laser: { testMaxPercent: 5, testSeconds: 3 },
   frame: { feed: 3000, laserPercent: 1 },
   pointer: { dx: 0, dy: 0 },               // decalage croix rouge -> point laser (mm) : la croix vise (tete + dx, tete + dy)
-  focus: { height: 20 },                    // hauteur de cale (mm) affichee dans l'assistant   // laserPercent: puissance du cadrage VISIBLE (plafonnee a laser.testMaxPercent)
+  focus: { height: 2 },                    // hauteur de cale (mm) affichee dans l'assistant   // laserPercent: puissance du cadrage VISIBLE (plafonnee a laser.testMaxPercent)
   gpio: { enabled: false, tool: 'pinctrl', activeHigh: true, pump: 20, fan: 21, fanOffDelaySeconds: 60 },
   power: { enabled: false },               // true = le bouton rouge peut eteindre / redemarrer le Raspberry (sudo shutdown)
   macros: [
@@ -82,7 +82,7 @@ const state = {
     frameLaserPercent: Math.min(cfg.frame.laserPercent, cfg.laser.testMaxPercent)
   },
   pointer: { dx: 0, dy: 0, measuring: false },
-  focus: { height: 20 },
+  focus: { height: 2 },
   place: { x: 0, y: 0 }
 };
 let preview = null;                   // trace du fichier charge (envoye a part)
@@ -686,7 +686,7 @@ const handlers = {
     state.message = 'Le laser est maintenant la ou visait la croix';
   },
   focus_set: function (m) { // hauteur de cale affichee
-    const h = num(m.height, 20, 5, 40);
+    const h = Math.round(num(m.height, 2, 0.5, 40) * 10) / 10;
     cfg.focus.height = h; state.focus.height = h;
     try { userCfg.focus = Object.assign({}, userCfg.focus || {}, { height: h }); fs.writeFileSync(cfgPath, JSON.stringify(userCfg, null, 2)); } catch (e) { log('config non enregistree:', e.message); }
     state.message = 'Hauteur de cale : ' + h + ' mm';

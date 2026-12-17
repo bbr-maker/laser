@@ -4,6 +4,55 @@ Interface tactile + PC pour graveur laser Grbl piloté par **CNCjs sur Raspberry
 
 > ⚠️ Lunettes de protection **445–450 nm OD4+** obligatoires. Jamais de PVC ni de simili-cuir. Ne jamais laisser le laser travailler sans surveillance.
 
+![Interface PC](docs/images/pc-accueil.jpg)
+
+## Aperçu des écrans
+
+### Version PC (`http://IP-DU-PI:3000/pc.html`)
+| Accueil | Placement | Croix rouge |
+|---|---|---|
+| ![Accueil PC](docs/images/pc-accueil.jpg) | ![Placement](docs/images/pc-reglages-placement.jpg) | ![Croix rouge](docs/images/pc-reglages-croix.jpg) |
+| **Focale** | **Machine `$$`** | |
+| ![Focale](docs/images/pc-reglages-focale.jpg) | ![Machine](docs/images/pc-reglages-machine.jpg) | |
+
+### Écran tactile 3,5" (480×320)
+| Accueil | Déplacer | Laser | Outils |
+|---|---|---|---|
+| ![Accueil](docs/images/ecran-accueil.jpg) | ![Déplacer](docs/images/ecran-deplacer.jpg) | ![Laser](docs/images/ecran-laser.jpg) | ![Outils](docs/images/ecran-outils.jpg) |
+
+## Matériel requis
+
+![Câblage](docs/images/materiel.svg)
+
+### Indispensable
+| Matériel | Détail |
+|---|---|
+| Graveur laser Grbl | TwoTrees **Totem S** (module D-B5500S 5,5 W, carte LKS, Grbl 1.1f) — tout graveur Grbl 1.1 en USB fonctionne |
+| Raspberry Pi | **Pi 3 B / 3 B+** ou Pi 4 (Wi-Fi intégré) |
+| Alimentation Pi | **5 V 3 A officielle** — une alim faible provoque des sous-tensions et des déconnexions |
+| Carte microSD | 16 Go minimum, classe 10 / A1 |
+| Câble USB | Pi → carte du graveur (court, de bonne qualité) |
+| Lunettes laser | **445–450 nm, OD4+** — obligatoires |
+| Extraction des fumées | Ventilation vers l'extérieur ou caisson + extracteur |
+
+### Recommandé
+| Matériel | Détail |
+|---|---|
+| Écran tactile 3,5" | 480×320, type GPIO SPI (MHS-35 / Waveshare 3.5") — sinon tout se pilote depuis le PC ou le téléphone |
+| Air assist | Petite pompe à air + tube PTFE 4 mm, bec à imprimer dans `stl/` |
+| Caméra | Logitech **C270** (USB) pour voir la gravure à distance |
+| Cale focale | `stl/Cale focale 1 a 3 mm aimant.stl` + aimant Ø10 × 3 mm |
+| Support de découpe | Nid d'abeille ou plots pour surélever la planche |
+
+### Logiciels
+| Logiciel | Où |
+|---|---|
+| Raspberry Pi OS (Lite ou Desktop) | Raspberry Pi Imager |
+| CNCjs (+ Node.js) | `npm install -g cncjs` sur le Pi |
+| BBR Maker | ce dépôt, `bash install.sh` |
+| LightBurn ou LaserGRBL | sur le PC, pour préparer les fichiers |
+| Samba (optionnel) | partage réseau : un `.nc` copié dans le dossier est chargé automatiquement |
+
 ## Contenu
 | Dossier | Quoi |
 |---|---|

@@ -195,10 +195,10 @@ table.gs input{width:80px;background:#050c1e;border:1px solid var(--l);border-ra
   </div></div>
   <div class="tab" id="tp2"><div class="g2">
    <div class="box"><h4>1 · Régler la hauteur à la cale</h4>
-    <div class="big2"><span id="fh">20</span> mm</div>
+    <div class="big2"><span id="fh">2</span> mm</div>
     <ol><li>Pose la pièce, glisse la cale entre le <b>bas du capot rouge</b> et le <b>dessus de la pièce</b>.</li><li>Desserre la molette Z, descends le module sur la cale, resserre.</li><li>Retire la cale.</li></ol>
-    <div class="f"><label>Ma cale</label><select id="fhs"><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option></select><button class="btn" id="fhsave">Enregistrer</button></div>
-    <p class="sub">20 mm sans plaque d'air assist · 17 mm avec la plaque de 3 mm · découpe : 1 à 1,5 mm de moins.</p></div>
+    <div class="f"><label>Ma cale</label><select id="fhs"><option>1</option><option>1.5</option><option>2</option><option>2.5</option><option>3</option></select><button class="btn" id="fhsave">Enregistrer</button></div>
+    <p class="sub">Totem S (manuel TwoTrees) : <b>2 mm</b> sous le capot pour graver · <b>1,5 mm</b> pour découper 3 mm.</p></div>
    <div class="box"><h4>2 · Vérifier : test de la rampe</h4>
     <ol><li>Pose une chute <b>inclinée</b> (bout droit levé de 10 mm), dans le sens gauche-droite.</li><li>Règle la cale au <b>milieu</b>, puis mets la tête au <b>bout gauche</b>.</li><li>Lunettes ! Lance le trait.</li><li>Là où le trait est le plus fin = bonne hauteur : va dessus et mesure à la multicale.</li></ol>
     <div class="f"><label>Longueur</label><input id="rl" type="number" value="140"><label style="min-width:50px">Puiss. %</label><input id="rp" type="number" value="20"></div>
@@ -354,7 +354,7 @@ Q('[data-t]').forEach(function(b){b.onclick=function(){rgTab(b.dataset.t)}});
 $('rgopen').onclick=function(){$('rg').classList.add('on');rgRender()};$('rgclose').onclick=function(){$('rg').classList.remove('on')};
 $('rg').onclick=function(e){if(e.target===this)this.classList.remove('on')};
 function rgRender(){if(!S)return;var P=S.pointer||{},F=S.focus||{},O=S.origin||{},PL=S.place||{};
- $('pdx').textContent=P.dx||0;$('pdy').textContent=P.dy||0;$('fh').textContent=F.height||20;$('chh').textContent=F.height||20;$('fhs').value=String(F.height||20);
+ $('pdx').textContent=P.dx||0;$('pdy').textContent=P.dy||0;$('fh').textContent=F.height||2;$('chh').textContent=F.height||2;$('fhs').value=String(F.height||2);
  $('ccx').textContent=O.cx;$('ccy').textContent=O.cy;
  var t=(PL.x||PL.y)?'Fichier déplacé de X '+PL.x+' / Y '+PL.y+' mm':'Fichier à sa place d\'origine';$('plinfo').textContent=t;$('plinfo2').textContent=t;
  $('pmsg').textContent=P.measuring?'Point fait : amène la croix dessus puis Enregistrer.':'';

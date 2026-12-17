@@ -271,7 +271,7 @@ html.ecran .set .btn{min-height:30px!important}
     <div class="row"><button class="btn" id="tctr">Centre</button><button class="btn" id="tl2c">Laser → croix</button></div>
     <div class="tl" id="tpli">—</div></div>
    <div class="tp" id="t2">
-    <div class="g2"><div><div class="tl">Hauteur de cale</div><div class="row"><button class="btn" id="fhm">−</button><div class="big" id="fhv" style="flex:1;text-align:center">20 mm</div><button class="btn" id="fhp">+</button></div><div class="row"><button class="btn" id="fhs">Enregistrer</button></div>
+    <div class="g2"><div><div class="tl">Hauteur de cale</div><div class="row"><button class="btn" id="fhm">−</button><div class="big" id="fhv" style="flex:1;text-align:center">2 mm</div><button class="btn" id="fhp">+</button></div><div class="row"><button class="btn" id="fhs">Enregistrer</button></div>
      <div class="tl">Cale entre le bas du capot rouge et la pièce. 17 mm avec la plaque.</div></div>
      <div><div class="tl"><b>Test rampe</b> : planchette inclinée (bout droit +10 mm), cale au milieu, tête au bout gauche.</div>
       <div class="fz"><span>Puiss.</span><button class="btn" id="rpm">−</button><b id="rpv">20 %</b><button class="btn" id="rpp">+</button></div>
@@ -460,7 +460,7 @@ Q('[data-tt]').forEach(function(b){b.onclick=function(){Q('[data-tt]').forEach(f
 $('tplc').onclick=function(){send('place_here',{cross:true})};$('tplh').onclick=function(){send('place_here',{cross:false})};$('tplr').onclick=function(){send('place_reset')};
 $('tfx').onclick=function(){send('frame',{cross:true})};$('tfh').onclick=function(){send('frame_shape',{cross:true})};$('tf1').onclick=function(){ask('Le laser trace le cadre à 1 %.<br>'+LUN,function(){send('frame_laser')})};
 $('tctr').onclick=function(){send('center')};$('tl2c').onclick=function(){send('laser_to_cross')};
-var FH=20,RP=20;$('fhm').onclick=function(){FH=Math.max(10,FH-1);$('fhv').textContent=FH+' mm'};$('fhp').onclick=function(){FH=Math.min(30,FH+1);$('fhv').textContent=FH+' mm'};$('fhs').onclick=function(){send('focus_set',{height:FH})};
+var FH=2,RP=20;$('fhm').onclick=function(){FH=Math.max(0.5,Math.round((FH-0.5)*10)/10);$('fhv').textContent=FH+' mm'};$('fhp').onclick=function(){FH=Math.min(30,Math.round((FH+0.5)*10)/10);$('fhv').textContent=FH+' mm'};$('fhs').onclick=function(){send('focus_set',{height:FH})};
 $('rpm').onclick=function(){RP=Math.max(5,RP-5);$('rpv').textContent=RP+' %'};$('rpp').onclick=function(){RP=Math.min(60,RP+5);$('rpv').textContent=RP+' %'};
 $('rgo2').onclick=function(){ask('Trait de 140 mm vers la droite à '+RP+' %.<br>'+LUN,function(){send('ramp_test',{length:140,percent:RP})},'Tracer')};
 var PS=1;Q('[data-ps]').forEach(function(b){b.onclick=function(){PS=Number(b.dataset.ps);Q('[data-ps]').forEach(function(x){x.classList.toggle('on',x===b)})}});
@@ -477,7 +477,7 @@ var _rd=render;render=function(){_rd();if(!S)return;var P=S.pointer||{},PL=S.pla
  $('pdv').textContent='X '+(P.dx||0)+' · Y '+(P.dy||0);if(!window._fhInit&&F.height){FH=F.height;$('fhv').textContent=FH+' mm';window._fhInit=1}
  $('tpli').textContent=(PL.x||PL.y)?('Fichier déplacé de X '+PL.x+' / Y '+PL.y+' mm'):'Fichier à sa place d\'origine';
  ['tplc','tplh','tfx','tf1','tfh'].forEach(function(i){$(i).disabled=run||!f.name});};
-$('start').onclick=function(){ask('<div style="text-align:left;font-size:14px">✔ Lunettes 450 nm<br>✔ Air assist allumé<br>✔ Hauteur à la cale ('+(((S||{}).focus||{}).height||20)+' mm)<br>✔ Cadrage vérifié</div>',function(){send('start')},'▶ Lancer')};
+$('start').onclick=function(){ask('<div style="text-align:left;font-size:14px">✔ Lunettes 450 nm<br>✔ Air assist allumé<br>✔ Hauteur à la cale ('+(((S||{}).focus||{}).height||2)+' mm)<br>✔ Cadrage vérifié</div>',function(){send('start')},'▶ Lancer')};
 connect();
 try{$('splash').style.display='none'}catch(e){}
 })();
