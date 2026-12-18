@@ -5,7 +5,7 @@ D'après le manuel TwoTrees : **focale fixe = 2 mm sous le bas du capot rouge**.
 - **Gravure : 2 mm** entre le bas du capot et le matériau
 - **Découpe 3 mm : 1,5 mm** (point focal un peu dans la matière)
 
-Utiliser la cale `stl/Cale focale 1 a 3 mm aimant.stl` (doigts 1,0 / 1,5 / 2,0 / 2,5 / 3,0 mm).
+Utiliser la cale `stl/calibration/Cale focale 1 a 3 mm aimant.stl` (doigts 1,0 / 1,5 / 2,0 / 2,5 / 3,0 mm).
 
 ## Réglages Grbl (`$$`)
 | Réglage | Valeur | Note |
@@ -54,3 +54,11 @@ Découpe : planche **surélevée**, air assist à fond.
 2. `gcode/Test decoupe HDF3 9 carres H1.5.nc` — 3 vitesses × 3 nombres de passes, capot à 1,5 mm
 
 Les fichiers G-code sont calés pour une zone 302 × 303 ; utiliser **Cadrer** avant de lancer.
+
+## Décalage croix rouge → laser
+Mesuré à 2 mm : **X −5 / Y +13** (la croix vise 5 mm à gauche et 13 mm vers l'arrière du laser).
+Vérification : `gcode/Grille decalage croix 60mm.nc` (Origine + Place origine, la croix indique le décalage sur les graduations).
+Dans LightBurn : Paramètres du périphérique → Activer le décalage du pointeur → X −5 / Y 13.
+
+## Réhausses
+Avec les réhausses de 15 mm, poser la pièce sur les plots plats / rails de 15 mm : la hauteur ne change pas, re-vérifier quand même avec la cale.

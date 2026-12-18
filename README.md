@@ -39,10 +39,10 @@ Interface tactile + PC pour graveur laser Grbl piloté par **CNCjs sur Raspberry
 | Matériel | Détail |
 |---|---|
 | Écran tactile 3,5" | 480×320, type GPIO SPI (MHS-35 / Waveshare 3.5") — sinon tout se pilote depuis le PC ou le téléphone |
-| Air assist | Petite pompe à air + tube PTFE 4 mm, bec à imprimer dans `stl/` |
+| Air assist | Pompe à air + tube PTFE 4 mm, bec à imprimer dans `stl/air-assist/` |
 | Caméra | Logitech **C270** (USB) pour voir la gravure à distance |
-| Cale focale | `stl/Cale focale 1 a 3 mm aimant.stl` + aimant Ø10 × 3 mm |
-| Support de découpe | Nid d'abeille ou plots pour surélever la planche |
+| Cale focale | `stl/calibration/Cale focale 1 a 3 mm aimant.stl` + aimant Ø10 × 3 mm |
+| Support de découpe | Réhausses 15 mm + rails à dents (`stl/pieds-supports/`) ou nid d'abeille |
 
 ### Logiciels
 | Logiciel | Où |
@@ -57,9 +57,9 @@ Interface tactile + PC pour graveur laser Grbl piloté par **CNCjs sur Raspberry
 | Dossier | Quoi |
 |---|---|
 | `laser-ui/` | L'interface BBR Maker (écran 3,5" 480×320 + version PC `pc.html`) |
-| `lightburn/` | Bibliothèque de matériaux LightBurn (`.clb`) |
-| `gcode/` | Fichiers de calibration (grille de gravure, test de découpe) |
-| `stl/` | Pièces à imprimer : cale focale 1–3 mm, clip avant module, bec air assist |
+| `lightburn/` | Bibliothèque de matériaux LightBurn (`.clb`, v6 testée à 2 mm) + projet de test `.lbrn2` |
+| `gcode/` | Calibration : grilles de puissance, tests de découpe, grille de décalage de la croix |
+| `stl/` | Pièces à imprimer : cale focale, bec air assist (garde le capot rouge), réhausses emboîtables, supports de découpe, cales — voir [`stl/README.md`](stl/README.md) |
 | `docs/` | Réglages machine (`$$`), focale, paramètres validés |
 
 ## Fonctions de l'interface
@@ -73,6 +73,8 @@ Interface tactile + PC pour graveur laser Grbl piloté par **CNCjs sur Raspberry
 - Caméra (Logitech C270 via CNCjs)
 
 ## Installation sur le Raspberry Pi
+Compatible avec le G-code de **LightBurn** (format compact) et de LaserGRBL.
+
 Prérequis : Raspberry Pi OS, **CNCjs installé et lancé au moins une fois** (port 8000, il crée `~/.cncrc`), graveur branché en USB (`/dev/ttyUSB0`).
 
 ```bash

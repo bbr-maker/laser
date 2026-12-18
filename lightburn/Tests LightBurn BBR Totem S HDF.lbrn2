@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightBurnProject AppVersion="1.7.00" FormatVersion="1" MaterialHeight="0" MirrorX="False" MirrorY="False">
+    <CutSetting type="Scan">
+        <index Value="0"/>
+        <name Value="Noir net 55% 2000"/>
+        <minPower Value="0"/>
+        <maxPower Value="55"/>
+        <speed Value="33.3333"/>
+        <numPasses Value="1"/>
+        <priority Value="0"/>
+        <runBlower Value="1"/>
+        <interval Value="0.1"/>
+        <bidir Value="1"/>
+    </CutSetting>
+    <CutSetting type="Scan">
+        <index Value="1"/>
+        <name Value="Brun fonce 40% 3000"/>
+        <minPower Value="0"/>
+        <maxPower Value="40"/>
+        <speed Value="50.0000"/>
+        <numPasses Value="1"/>
+        <priority Value="1"/>
+        <runBlower Value="1"/>
+        <interval Value="0.1"/>
+        <bidir Value="1"/>
+    </CutSetting>
+    <CutSetting type="Scan">
+        <index Value="2"/>
+        <name Value="Brun clair 15% 3000"/>
+        <minPower Value="0"/>
+        <maxPower Value="15"/>
+        <speed Value="50.0000"/>
+        <numPasses Value="1"/>
+        <priority Value="2"/>
+        <runBlower Value="1"/>
+        <interval Value="0.1"/>
+        <bidir Value="1"/>
+    </CutSetting>
+    <CutSetting type="Cut">
+        <index Value="3"/>
+        <name Value="Trait fin 28% 1800"/>
+        <minPower Value="28"/>
+        <maxPower Value="28"/>
+        <speed Value="30.0000"/>
+        <numPasses Value="1"/>
+        <priority Value="3"/>
+        <runBlower Value="1"/>
+    </CutSetting>
+    <CutSetting type="Cut">
+        <index Value="4"/>
+        <name Value="Decoupe HDF3 150 x5 (capot 1,5)"/>
+        <minPower Value="100"/>
+        <maxPower Value="100"/>
+        <speed Value="2.5000"/>
+        <numPasses Value="5"/>
+        <priority Value="4"/>
+        <runBlower Value="1"/>
+    </CutSetting>
+    <Shape Type="Rect" CutIndex="0" W="10" H="10" Cr="0"><XForm>1 0 0 1 133 168</XForm></Shape>
+    <Shape Type="Rect" CutIndex="1" W="10" H="10" Cr="0"><XForm>1 0 0 1 151 168</XForm></Shape>
+    <Shape Type="Rect" CutIndex="2" W="10" H="10" Cr="0"><XForm>1 0 0 1 169 168</XForm></Shape>
+    <Shape Type="Rect" CutIndex="3" W="50" H="16" Cr="2"><XForm>1 0 0 1 151 168</XForm></Shape>
+    <Shape Type="Ellipse" CutIndex="4" Rx="20" Ry="20"><XForm>1 0 0 1 151 135</XForm></Shape>
+    <Shape Type="Ellipse" CutIndex="3" Rx="15" Ry="15"><XForm>1 0 0 1 151 135</XForm></Shape>
+    <Notes ShowOnLoad="1" Notes="TESTS BBR Totem S - HDF 3 mm. Capot 2 mm pour C00-C03 (gravure). Calque C04 = decoupe : desactive-le (Sortie) pour le 1er passage, puis capot 1,5 mm + planche surelevee et lance C04 seul. Demarrer depuis : Position actuelle, origine au centre, ou Coordonnees absolues apres Origine."/>
+</LightBurnProject>
