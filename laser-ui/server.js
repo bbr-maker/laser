@@ -236,15 +236,15 @@ function buildPreview(text, maxPts) {
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i].replace(/\(.*?\)/g, '').replace(/;.*$/, '').toUpperCase();
     if (!l.trim()) continue;
-    if (/\bG91(?!\.)/.test(l)) abs = false;
-    if (/\bG90(?!\.)/.test(l)) abs = true;
-    if (/\bG20\b/.test(l)) k = 25.4;
-    if (/\bG21\b/.test(l)) k = 1;
-    const g = l.match(/\bG0*([0-3])(?!\d)/);
+    if (/(?<![A-Z])G91(?!\.)/.test(l)) abs = false;
+    if (/(?<![A-Z])G90(?!\.)/.test(l)) abs = true;
+    if (/(?<![A-Z])G20(?!\d)/.test(l)) k = 25.4;
+    if (/(?<![A-Z])G21(?!\d)/.test(l)) k = 1;
+    const g = l.match(/(?<![A-Z])G0*([0-3])(?!\d)/);
     if (g) motion = parseInt(g[1], 10);
-    const mm = l.match(/\bM0*([345])\b/);
+    const mm = l.match(/(?<![A-Z])M0*([345])(?!\d)/);
     if (mm) spindle = 'M' + mm[1];
-    const sw = l.match(/\bS(-?\d*\.?\d+)/);
+    const sw = l.match(/(?<![A-Z])S(-?\d*\.?\d+)/);
     if (sw) s = parseFloat(sw[1]);
     const mx = l.match(/X(-?\d*\.?\d+)/), my = l.match(/Y(-?\d*\.?\d+)/);
     if (!(mx || my)) continue;
@@ -292,11 +292,11 @@ function estimate(text) {
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i].replace(/\(.*?\)/g, '').replace(/;.*$/, '').toUpperCase();
     if (l.trim()) {
-      if (/\bG91(?!\.)/.test(l)) abs = false; if (/\bG90(?!\.)/.test(l)) abs = true;
-      if (/\bG20\b/.test(l)) k = 25.4; if (/\bG21\b/.test(l)) k = 1;
-      const g = l.match(/\bG0*([0-3])(?!\d)/); if (g) motion = parseInt(g[1], 10);
+      if (/(?<![A-Z])G91(?!\.)/.test(l)) abs = false; if (/(?<![A-Z])G90(?!\.)/.test(l)) abs = true;
+      if (/(?<![A-Z])G20(?!\d)/.test(l)) k = 25.4; if (/(?<![A-Z])G21(?!\d)/.test(l)) k = 1;
+      const g = l.match(/(?<![A-Z])G0*([0-3])(?!\d)/); if (g) motion = parseInt(g[1], 10);
       const fm = l.match(/F(\d*\.?\d+)/); if (fm) feed = parseFloat(fm[1]) * k;
-      const dw = l.match(/\bG0*4\b.*P(\d*\.?\d+)/); if (dw) t += parseFloat(dw[1]);
+      const dw = l.match(/(?<![A-Z])G0*4(?!\d).*P(\d*\.?\d+)/); if (dw) t += parseFloat(dw[1]);
       const mx = l.match(/X(-?\d*\.?\d+)/), my = l.match(/Y(-?\d*\.?\d+)/);
       if (mx || my) {
         const nx = mx ? (abs ? parseFloat(mx[1]) * k : x + parseFloat(mx[1]) * k) : x;
