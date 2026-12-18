@@ -60,8 +60,6 @@ Interface tactile + PC pour graveur laser Grbl piloté par **CNCjs sur Raspberry
 | `lightburn/` | Bibliothèque de matériaux LightBurn (`.clb`, v6 testée à 2 mm) + projet de test `.lbrn2` |
 | `gcode/` | Calibration : grilles de puissance, tests de découpe, grille de décalage de la croix |
 | `stl/` | Pièces à imprimer : cale focale, bec air assist (garde le capot rouge), réhausses emboîtables, supports de découpe, cales — voir [`stl/README.md`](stl/README.md) |
-| `projets/` | Projets prêts : médaillon QR TikTok/Instagram + laser/volcan, texte BBR MAKER |
-| `logo/` | Logo / blason BBR Maker (SVG, PNG) pour t-shirts et goodies |
 | `docs/` | Réglages machine (`$$`), focale, paramètres validés |
 
 ## Fonctions de l'interface
