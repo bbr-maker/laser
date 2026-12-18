@@ -1,11 +1,9 @@
 # Réglages TwoTrees Totem S — module D-B5500S 5,5 W
 
-## Focale (la plus importante)
-D'après le manuel TwoTrees : **focale fixe = 2 mm sous le bas du capot rouge**.
-- **Gravure : 2 mm** entre le bas du capot et le matériau
-- **Découpe 3 mm : 1,5 mm** (point focal un peu dans la matière)
-
-Utiliser la cale `stl/calibration/Cale focale 1 a 3 mm aimant.stl` (doigts 1,0 / 1,5 / 2,0 / 2,5 / 3,0 mm).
+## Focale : une seule hauteur pour tout
+**Capot à 1,5 mm** du matériau pour **graver ET découper** (testé sur HDF 3 mm).
+- À 2 mm la gravure est un peu plus foncée, mais la découpe du HDF 3 mm ne traverse pas (même 7 passes).
+- Cale : `stl/calibration/Cale focale 1 a 3 mm aimant.stl`, doigt 1,5 mm.
 
 ## Réglages Grbl (`$$`)
 | Réglage | Valeur | Note |
@@ -21,22 +19,19 @@ Utiliser la cale `stl/calibration/Cale focale 1 a 3 mm aimant.stl` (doigts 1,0 /
 
 Gravure limitée à ~3000 mm/min (carte 8 bits).
 
-## Paramètres validés
-| Matériau | Opération | Vitesse | Puissance | Passes | Hauteur | Statut |
-|---|---|---|---|---|---|---|
-| HDF 3 mm | Découpe | 150 mm/min | 100 % | 5 (6 par sécurité) | 1,5 mm | ✅ testé |
-| HDF 3 mm | Découpe | 200 mm/min | 100 % | 7 | 1,5 mm | ✅ testé |
-| HDF 3 mm | Gravure noir net (logo, texte) | 2000 mm/min | 55 % | 1 | 2 mm | ✅ testé |
-| HDF 3 mm | Gravure noir rapide | 3000 mm/min | 70 % | 1 | 2 mm | ✅ testé |
-| HDF 3 mm | Gravure brun foncé | 3000 mm/min | 40 % | 1 | 2 mm | ✅ testé |
-| HDF 3 mm | Brun clair / repères | 3000 mm/min | 15 % | 1 | 2 mm | ✅ testé |
-| HDF 3 mm | Texte fin (mode Ligne) | 1800 mm/min | 28 % | 1 | 2 mm | ✅ testé |
-| HDF 3 mm | Photo tramage Jarvis | 3000 mm/min | 35 % | 1 | 2 mm | ⏳ à confirmer |
-| HDF 3 mm | Photo niveaux de gris | 3000 mm/min | 8 → 50 % | 1 | 2 mm | ⏳ à confirmer |
+## Paramètres validés — HDF 3 mm, capot 1,5 mm
+| Usage | Vitesse | Puissance | Passes |
+|---|---|---|---|
+| Noir net (logo, texte, QR) | 2000 mm/min | 65 % | 1 |
+| Noir rapide | 3000 mm/min | 80 % | 1 |
+| Brun foncé | 3000 mm/min | 50 % | 1 |
+| Brun clair / repères | 3000 mm/min | 20 % | 1 |
+| Texte fin (ligne) | 1800 mm/min | 32 % | 1 |
+| Photo tramage Jarvis 0,12 mm | 3000 mm/min | 40 % | 1 |
+| **Découpe** | 150 mm/min | 100 % | 5 (6 par sécurité) |
 
-À éviter : 1000 mm/min au-delà de 60 % (brûlure + auréole).
-
-Découpe : planche **surélevée**, air assist à fond.
+Mode M4 pour la gravure. À éviter : 1000 mm/min au-delà de 60 % (brûlure + auréole).
+Découpe : planche surélevée (rails/plots), air assist à fond.
 
 ### Valeurs communautaires (Micro Center, Totem S, 100 %)
 | Matériau | Gravure | Découpe |
