@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<LightBurnLibrary DisplayName="BBR Totem S 5.5W v8">
+<LightBurnLibrary DisplayName="BBR Totem S 5.5W v9">
     <Material name="Acrylique opaque">
         <Entry Thickness="3.0000" Desc="Gravure - 70 % @ 2000">
             <CutSetting type="Scan">
@@ -41,7 +41,43 @@
         </Entry>
     </Material>
     <Material name="Ardoise">
-        <Entry Thickness="5.0000" Desc="Gravure blanche QR inverse - 35 % @ 3000 (A CONFIRMER)">
+        <Entry Thickness="5.0000" Desc="Texte / logo / QR blanc net - 35 % @ 3000 (TESTE, QR inverses scannables)">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="35"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="5.0000" Desc="Traits fins / dessin - 35 % @ 3000 (TESTE)">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="35"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="5.0000" Desc="PHOTO : calque Image mode Niveaux de gris trame lignes, INVERSER, intervalle 0,18-0,2 - 35 % @ 3000 (TESTE) - pas de Jarvis faible puissance">
+            <CutSetting type="Scan">
+                <index Value="0"/>
+                <name Value="C00"/>
+                <minPower Value="0"/>
+                <maxPower Value="35"/>
+                <speed Value="50.0000"/>
+                <numPasses Value="1"/>
+                <priority Value="0"/>
+                <interval Value="0.1"/>
+            </CutSetting>
+        </Entry>
+        <Entry Thickness="5.0000" Desc="Finition : depoussierer a sec, PAS d'huile (fonce la gravure)">
             <CutSetting type="Scan">
                 <index Value="0"/>
                 <name Value="C00"/>
